@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-accent text-gray-900;
+}
+
+.glass {
+  @apply bg-white bg-opacity-10 backdrop-blur-lg border border-white border-opacity-20;
+}
