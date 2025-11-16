@@ -6,7 +6,21 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'AI Assistant on WhatsApp',
-  description: 'Your personal AI organizer',
+  description: 'Your personal AI organizer powered by Next.js',
+  keywords: 'AI, WhatsApp, assistant, productivity, Next.js',
+  openGraph: {
+    title: 'AI Assistant on WhatsApp',
+    description: 'Manage tasks and schedules with ease.',
+    url: 'https://my-ai-assistant-site.vercel.app',
+    siteName: 'AI Assistant',
+    images: [
+      {
+        url: 'https://my-ai-assistant-site.vercel.app/images/hero-chat.png',
+        width: 800,
+        height: 600,
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

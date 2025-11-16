@@ -14,7 +14,7 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
         >
           <h1 className="text-4xl md:text-6xl font-bold mb-4">Your AI Assistant on WhatsApp</h1>
-          <p className="text-lg mb-6">Manage tasks, reminders, and calendars with a simple chat.</p>
+          <p className="text-lg md:text-xl mb-6">Manage tasks, reminders, and calendars with a simple chat.</p>
           <a
             href="https://wa.me/1234567890"
             className="inline-flex items-center bg-white text-primary px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition"
@@ -33,7 +33,7 @@ export default function Hero() {
             alt="WhatsApp Chat Demo"
             width={500}
             height={500}
-            className="rounded-lg"
+            className="rounded-lg shadow-lg"
           />
         </motion.div>
       </div>
