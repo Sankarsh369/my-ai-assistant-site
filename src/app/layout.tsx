@@ -5,11 +5,11 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'AI Assistant on WhatsApp',
-  description: 'Your personal AI organizer powered by Next.js',
-  keywords: 'AI, WhatsApp, assistant, productivity, Next.js',
+  title: 'AI Assistant - Manage Tasks, Reminders & Your Schedule',
+  description: 'Your personal AI organizer - chat with it right on this site, or over WhatsApp.',
+  keywords: 'AI, assistant, productivity, chat, WhatsApp, Next.js',
   openGraph: {
-    title: 'AI Assistant on WhatsApp',
+    title: 'AI Assistant - Manage Tasks, Reminders & Your Schedule',
     description: 'Manage tasks and schedules with ease.',
     url: 'https://my-ai-assistant-site.vercel.app',
     siteName: 'AI Assistant',

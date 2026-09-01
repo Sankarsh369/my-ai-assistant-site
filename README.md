@@ -1,10 +1,12 @@
-# AI Assistant on WhatsApp
+# AI Assistant
 
-A marketing/landing site for an AI assistant product that runs over WhatsApp — manage tasks, reminders, and calendars with a simple chat.
+A landing site for a personal AI assistant product, with a **real, working chat widget** built in — manage tasks, reminders, and calendars with a simple chat.
 
 ## Live demo
 
 [https://my-ai-assistant-site.vercel.app](https://my-ai-assistant-site.vercel.app)
+
+Click "Start Chatting Now" or the floating chat button (bottom-right) to talk to the assistant directly on the site.
 
 ## Tech stack
 
@@ -12,10 +14,31 @@ A marketing/landing site for an AI assistant product that runs over WhatsApp —
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [Framer Motion](https://www.framer.com/motion/) for section animations
 - [react-icons](https://react-icons.github.io/react-icons/)
+- An [OpenAI](https://platform.openai.com)-backed chat API route (`src/app/api/chat/route.ts`)
+
+## The chat assistant
+
+The floating chat widget (`src/components/ChatWidget.tsx`) talks to `POST /api/chat`,
+a Next.js server route that calls the OpenAI Chat Completions API with a short-term
+per-session conversation history (kept in the browser tab, not persisted server-side).
+
+**To make chat replies actually work**, set an environment variable in the Vercel
+project (Project Settings → Environment Variables):
+
+- `OPENAI_API_KEY` — required, from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
+- `OPENAI_MODEL` — optional, defaults to `gpt-4o-mini`.
+- `CHAT_SYSTEM_PROMPT` — optional, overrides the assistant's persona/instructions.
+
+Without `OPENAI_API_KEY` set, the widget still works but replies with a clear
+"chat is not configured yet" message instead of crashing.
+
+There's also a secondary WhatsApp link in the hero ("or message us on WhatsApp") going
+to a separate Twilio-based bot backend in [`whatsapp-bot/`](whatsapp-bot) — see that
+folder's own README for its (more involved) setup.
 
 ## Pages
 
-- `/` — hero, feature highlights, WhatsApp CTA
+- `/` — hero, chat widget, feature highlights
 - `/about`, `/features`, `/pricing`, `/faq`, `/contact`
 - `/privacy`, `/terms`
 
@@ -26,7 +49,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Set `OPENAI_API_KEY` in a local `.env.local` file to test real chat replies.
 
 ```bash
 npm run build   # production build

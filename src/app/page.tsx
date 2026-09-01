@@ -4,7 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import FeatureCard from '../components/FeatureCard';
-import WhatsAppButton from '../components/WhatsAppButton';
+import ChatWidget from '../components/ChatWidget';
 
 export default function Home() {
   const features = [
@@ -30,7 +30,7 @@ export default function Home() {
           ))}
         </div>
       </motion.section>
-      <WhatsAppButton />
+      <ChatWidget />
       <Footer />
     </div>
   );
