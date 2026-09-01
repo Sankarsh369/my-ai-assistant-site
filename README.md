@@ -14,22 +14,26 @@ Click "Start Chatting Now" or the floating chat button (bottom-right) to talk to
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [Framer Motion](https://www.framer.com/motion/) for section animations
 - [react-icons](https://react-icons.github.io/react-icons/)
-- An [OpenAI](https://platform.openai.com)-backed chat API route (`src/app/api/chat/route.ts`)
+- A [Groq](https://console.groq.com)-backed chat API route (`src/app/api/chat/route.ts`)
 
 ## The chat assistant
 
 The floating chat widget (`src/components/ChatWidget.tsx`) talks to `POST /api/chat`,
-a Next.js server route that calls the OpenAI Chat Completions API with a short-term
-per-session conversation history (kept in the browser tab, not persisted server-side).
+a Next.js server route that calls Groq's Chat Completions API (OpenAI-compatible
+request/response shape, just a different host) with a short-term per-session
+conversation history (kept in the browser tab, not persisted server-side).
+
+Groq runs fast open models (Llama 3.3 by default) and has a genuinely free tier —
+no payment method required to get an API key.
 
 **To make chat replies actually work**, set an environment variable in the Vercel
 project (Project Settings → Environment Variables):
 
-- `OPENAI_API_KEY` — required, from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
-- `OPENAI_MODEL` — optional, defaults to `gpt-4o-mini`.
+- `GROQ_API_KEY` — required. Sign up free at [console.groq.com](https://console.groq.com/keys) (no credit card needed) and create an API key.
+- `GROQ_MODEL` — optional, defaults to `llama-3.3-70b-versatile`. See [available models](https://console.groq.com/docs/models).
 - `CHAT_SYSTEM_PROMPT` — optional, overrides the assistant's persona/instructions.
 
-Without `OPENAI_API_KEY` set, the widget still works but replies with a clear
+Without `GROQ_API_KEY` set, the widget still works but replies with a clear
 "chat is not configured yet" message instead of crashing.
 
 There's also a secondary WhatsApp link in the hero ("or message us on WhatsApp") going
@@ -49,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Set `OPENAI_API_KEY` in a local `.env.local` file to test real chat replies.
+Open [http://localhost:3000](http://localhost:3000). Set `GROQ_API_KEY` in a local `.env.local` file to test real chat replies.
 
 ```bash
 npm run build   # production build

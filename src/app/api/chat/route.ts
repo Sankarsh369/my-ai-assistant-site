@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 const SYSTEM_PROMPT =
   process.env.CHAT_SYSTEM_PROMPT ||
   "You are the AI assistant for this product's landing page - a personal assistant that helps people manage tasks, reminders, and their calendar. Keep replies short and conversational, a few sentences at most. Use plain text only, no markdown.";
@@ -16,10 +16,10 @@ interface ChatMessage {
 }
 
 export async function POST(request: NextRequest) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: 'Chat is not configured yet. Set OPENAI_API_KEY on the server.' },
+      { error: 'Chat is not configured yet. Set GROQ_API_KEY on the server.' },
       { status: 503 }
     );
   }
@@ -56,14 +56,17 @@ export async function POST(request: NextRequest) {
   ];
 
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    // Groq's API is OpenAI-compatible (same request/response shape), just a
+    // different base URL - it has a genuinely free tier (no payment method
+    // required to get an API key), running fast open models like Llama 3.3.
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: OPENAI_MODEL,
+        model: GROQ_MODEL,
         messages,
         max_tokens: 300,
       }),
@@ -71,7 +74,7 @@ export async function POST(request: NextRequest) {
 
     if (!response.ok) {
       const errorBody = await response.text();
-      console.error('OpenAI API error:', response.status, errorBody);
+      console.error('Groq API error:', response.status, errorBody);
       return NextResponse.json(
         { error: "Sorry, I'm having trouble thinking right now. Please try again in a moment." },
         { status: 502 }
