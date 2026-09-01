@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
 const SYSTEM_PROMPT =
   process.env.CHAT_SYSTEM_PROMPT ||
   "You are the AI assistant for this product's landing page - a personal assistant that helps people manage tasks, reminders, and their calendar. Keep replies short and conversational, a few sentences at most. Use plain text only, no markdown.";
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
   try {
     // Groq's API is OpenAI-compatible (same request/response shape), just a
     // different base URL - it has a genuinely free tier (no payment method
-    // required to get an API key), running fast open models like Llama 3.3.
+    // required to get an API key), running fast open models like Llama 3.1.
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
