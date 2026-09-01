@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: 'AI Assistant',
     images: [
       {
-        url: 'https://my-ai-assistant-site.vercel.app/images/hero-chat.png',
+        url: 'https://my-ai-assistant-site.vercel.app/images/hero-chat.avif',
         width: 800,
         height: 600,
       },

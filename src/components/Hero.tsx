@@ -29,7 +29,7 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
         >
           <Image
-            src="/images/hero-chat.png"
+            src="/images/hero-chat.avif"
             alt="WhatsApp Chat Demo"
             width={500}
             height={500}

@@ -2,8 +2,8 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "C:\Users\dell\OneDrive\Desktop\my-ai-assistant-site\src\app.{js,ts,jsx,tsx,mdx}",
-    "C:\Users\dell\OneDrive\Desktop\my-ai-assistant-site\components.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
