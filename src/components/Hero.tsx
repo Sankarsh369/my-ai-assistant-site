@@ -16,7 +16,7 @@ export default function Hero() {
           <h1 className="text-4xl md:text-6xl font-bold mb-4">Your AI Assistant on WhatsApp</h1>
           <p className="text-lg md:text-xl mb-6">Manage tasks, reminders, and calendars with a simple chat.</p>
           <a
-            href="https://wa.me/1234567890"
+            href="https://wa.me/919014936902"
             className="inline-flex items-center bg-white text-primary px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition"
           >
             <FaWhatsapp className="mr-2" /> Start Chatting Now
