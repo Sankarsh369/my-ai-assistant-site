@@ -23,14 +23,14 @@ a Next.js server route that calls Groq's Chat Completions API (OpenAI-compatible
 request/response shape, just a different host) with a short-term per-session
 conversation history (kept in the browser tab, not persisted server-side).
 
-Groq runs fast open models (Llama 3.1 by default) and has a genuinely free tier —
+Groq runs fast open models (OpenAI's open-weight GPT-OSS-20B by default) and has a genuinely free tier —
 no payment method required to get an API key.
 
 **To make chat replies actually work**, set an environment variable in the Vercel
 project (Project Settings → Environment Variables):
 
 - `GROQ_API_KEY` — required. Sign up free at [console.groq.com](https://console.groq.com/keys) (no credit card needed) and create an API key.
-- `GROQ_MODEL` — optional, defaults to `llama-3.1-8b-instant`. See [available models](https://console.groq.com/docs/models) (not every model listed there is enabled for every account — if you switch models and get a 404 `model_not_found`, try a different one).
+- `GROQ_MODEL` — optional, defaults to `openai/gpt-oss-20b`. Groq's model lineup changes over time and the docs don't always match what's actually enabled per account — if you switch models and get a 404 `model_not_found`, call `GET https://api.groq.com/openai/v1/models` with your key to see what's really available.
 - `CHAT_SYSTEM_PROMPT` — optional, overrides the assistant's persona/instructions.
 
 Without `GROQ_API_KEY` set, the widget still works but replies with a clear
